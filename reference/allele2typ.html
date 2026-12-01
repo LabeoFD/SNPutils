@@ -81,7 +81,7 @@ Can be absolute or relative path. Required when save_file or save_log is TRUE. D
 
 <dt id="arg-save-file">save_file<a class="anchor" aria-label="anchor" href="#arg-save-file"></a></dt>
 <dd><p>Logical indicating whether to save the formatted output as a CSV file.
-When TRUE, creates a file named "IFCE_LFR9_TYPEQv1_DDMMYY_XX.csv" where DDMMYY is
+When TRUE, creates a file named "IFCE_LFR9_TYPEQv2_DDMMYY_XX.csv" where DDMMYY is
 the processing date and XX is a sequence number. Default is FALSE.</p></dd>
 
 
@@ -93,8 +93,9 @@ Creates a corresponding log file with "_log.txt" suffix. Default is FALSE.</p></
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A list with the following components:</p><dl><dt>data</dt>
-<dd><p>Processed tibble with columns: Sample_ID (without .CEL), SNP_Name,
-Allele1_Forward, Allele2_Forward. Ready for further R processing.</p></dd>
+<dd><p>Processed tibble with columns: Sample Name (without .CEL), SNP Name,
+Allele1-Fwd, Allele2-Fwd, sorted by Sample Name and SNP Name.
+Ready for further R processing.</p></dd>
 
 <dt>formatted</dt>
 <dd><p>Single-column tibble (V1) containing the complete formatted output
@@ -102,7 +103,7 @@ with header section and data, suitable for file writing.</p></dd>
 
 <dt>header_info</dt>
 <dd><p>Tibble containing metadata information with Parameter and Value columns
-including GSGT Version, Processing Date, Content, and sample/SNPounts.</p></dd>
+including GSGT Version, Processing Date, Content, and sample/SNP counts.</p></dd>
 
 <dt>file_path</dt>
 <dd><p>Character string with full path to the saved CSV file, or NULL if
@@ -118,7 +119,9 @@ debugging and verification purposes.</p></dd>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The function performs the following key operations:</p><ul><li><p>Validates input data structure and required columns</p></li>
 <li><p>Removes .CEL extensions from Sample_ID values</p></li>
-<li><p>Splits allele_genotype into separate Allele1_Forward and Allele2_Forward columns</p></li>
+<li><p>Splits allele_genotype into separate Allele1-Fwd and Allele2-Fwd columns</p></li>
+<li><p>Renames columns to GSGT format (Sample Name, SNP Name, Allele1-Fwd, Allele2-Fwd)
+and sorts by Sample Name and SNP Name</p></li>
 <li><p>Extracts processing date from Axiom calls file header</p></li>
 <li><p>Creates formatted header with metadata (GSGT version, processing date, counts)</p></li>
 <li><p>Generates properly formatted CSV output with header section and data section</p></li>
@@ -135,14 +138,14 @@ debugging and verification purposes.</p></dd>
 <p>The conversion_results$results data frame must contain:</p><ul><li><p>Sample_ID: Sample identifiers (can include .CEL extension)</p></li>
 <li><p>probeset_id: SNP probe set identifiers</p></li>
 <li><p>allele_genotype: Genotype calls in format "A/T", "G/C", etc.</p></li>
-</ul><p>The calls_file_path must point to an Axiom calls filcontaining:</p><ul><li><p>Header line with "#%affymetrix-algorithm-param-apt-time-str" for date extraction</p></li>
+</ul><p>The calls_file_path must point to an Axiom calls file containing:</p><ul><li><p>Header line with "#%affymetrix-algorithm-param-apt-time-str" for date extraction</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="file-output">File Output<a class="anchor" aria-label="anchor" href="#file-output"></a></h2>
 
 
-<p>When save_file = TRUE, creates files with naming convention:</p><ul><li><p>CSV: "IFCE_LFR9_TYPEQv1_DDMMYY_XX.csv"</p></li>
-<li><p>Log: "IFCE_LFR9_TYPEQv1_DDMMYY_XX_log.txt"
+<p>When save_file = TRUE, creates files with naming convention:</p><ul><li><p>CSV: "IFCE_LFR9_TYPEQv2_DDMMYY_XX.csv"</p></li>
+<li><p>Log: "IFCE_LFR9_TYPEQv2_DDMMYY_XX_log.txt"
 Where DDMMYY is processing date and XX is sequence number (01-03).</p></li>
 </ul></div>
     <div class="section level2">
@@ -175,7 +178,7 @@ Where DDMMYY is processing date and XX is sequence number (01-03).</p></li>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Check file path and log</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"File saved to:"</span>, <span class="va">result</span><span class="op">$</span><span class="va">file_path</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Processing log:\n"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="va">resu</span><span class="op">$</span><span class="va">log_content</span>, collapse <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Processing log:\n"</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="va">result</span><span class="op">$</span><span class="va">log_content</span>, collapse <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

@@ -41,7 +41,7 @@ allele2typ(
 - save_file:
 
   Logical indicating whether to save the formatted output as a CSV file.
-  When TRUE, creates a file named "IFCE_LFR9_TYPEQv1_DDMMYY_XX.csv"
+  When TRUE, creates a file named "IFCE_LFR9_TYPEQv2_DDMMYY_XX.csv"
   where DDMMYY is the processing date and XX is a sequence number.
   Default is FALSE.
 
@@ -57,8 +57,9 @@ A list with the following components:
 
 - data:
 
-  Processed tibble with columns: Sample_ID (without .CEL), SNP_Name,
-  Allele1_Forward, Allele2_Forward. Ready for further R processing.
+  Processed tibble with columns: Sample Name (without .CEL), SNP Name,
+  Allele1-Fwd, Allele2-Fwd, sorted by Sample Name and SNP Name. Ready
+  for further R processing.
 
 - formatted:
 
@@ -69,7 +70,7 @@ A list with the following components:
 
   Tibble containing metadata information with Parameter and Value
   columns including GSGT Version, Processing Date, Content, and
-  sample/SNPounts.
+  sample/SNP counts.
 
 - file_path:
 
@@ -89,8 +90,11 @@ The function performs the following key operations:
 
 - Removes .CEL extensions from Sample_ID values
 
-- Splits allele_genotype into separate Allele1_Forward and
-  Allele2_Forward columns
+- Splits allele_genotype into separate Allele1-Fwd and Allele2-Fwd
+  columns
+
+- Renames columns to GSGT format (Sample Name, SNP Name, Allele1-Fwd,
+  Allele2-Fwd) and sorts by Sample Name and SNP Name
 
 - Extracts processing date from Axiom calls file header
 
@@ -122,7 +126,7 @@ The conversion_results\$results data frame must contain:
 
 - allele_genotype: Genotype calls in format "A/T", "G/C", etc.
 
-The calls_file_path must point to an Axiom calls filcontaining:
+The calls_file_path must point to an Axiom calls file containing:
 
 - Header line with "#%affymetrix-algorithm-param-apt-time-str" for date
   extraction
@@ -131,9 +135,9 @@ The calls_file_path must point to an Axiom calls filcontaining:
 
 When save_file = TRUE, creates files with naming convention:
 
-- CSV: "IFCE_LFR9_TYPEQv1_DDMMYY_XX.csv"
+- CSV: "IFCE_LFR9_TYPEQv2_DDMMYY_XX.csv"
 
-- Log: "IFCE_LFR9_TYPEQv1_DDMMYY_XX_log.txt" Where DDMMYY is processing
+- Log: "IFCE_LFR9_TYPEQv2_DDMMYY_XX_log.txt" Where DDMMYY is processing
   date and XX is sequence number (01-03).
 
 ## See also
@@ -168,6 +172,6 @@ result <- allele2typ(
 
 # Check file path and log
 cat("File saved to:", result$file_path)
-cat("Processing log:\n", paste(resu$log_content, collapse = "\n"))
+cat("Processing log:\n", paste(result$log_content, collapse = "\n"))
 } # }
 ```
