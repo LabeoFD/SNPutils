@@ -239,7 +239,7 @@ genotype codes to allele pairs:</p>
 <span><span class="co">#&gt;   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...</span></span>
 <span><span class="co">#&gt;   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...</span></span>
 <span><span class="co">#&gt;   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...</span></span>
-<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x60b678ce3190&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x5b153c3801a0&gt;</span></span></code></pre></div>
 <p>The <code><a href="../reference/genotype2allele.html">genotype2allele()</a></code> function returns a list with two
 components:</p>
 <ul>
@@ -295,7 +295,7 @@ violations</li>
 <span><span class="co">#&gt;   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...</span></span>
 <span><span class="co">#&gt;   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...</span></span>
 <span><span class="co">#&gt;   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...</span></span>
-<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x60b678ce3190&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x5b153c3801a0&gt;</span></span></code></pre></div>
 <p>For each genotype, the function has created an
 <code>allele_genotype</code> showing the actual nucleotide alleles.</p>
 </div>
@@ -339,7 +339,7 @@ features:</p>
 <span><span class="co">#&gt;   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...</span></span>
 <span><span class="co">#&gt;   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...</span></span>
 <span><span class="co">#&gt;   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...</span></span>
-<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x60b678ce3190&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x5b153c3801a0&gt;</span></span></code></pre></div>
 <p><strong>Key improvements in v2:</strong> - Space-to-dash conversion
 for alleles - Missing genotype handling (-1 → “–”) - Extended indel
 detection for multi-character alleles - Improved validation and error
@@ -418,16 +418,20 @@ format:</p>
 <span>  conversion_results <span class="op">=</span> <span class="va">results</span>,</span>
 <span>  calls_file_path <span class="op">=</span> <span class="va">temp_calls_file</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in doTryCatch(return(expr), name, parentenv, handler): No unique SNPs</span></span>
+<span><span class="co">#&gt; found in data</span></span>
+<span><span class="co">#&gt; Warning in doTryCatch(return(expr), name, parentenv, handler): No unique</span></span>
+<span><span class="co">#&gt; samples found in data</span></span>
 <span></span>
 <span><span class="co"># View the structure of the TYP result</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">typ_result</span>, max.level <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; List of 5</span></span>
 <span><span class="co">#&gt;  $ data       :Classes 'data.table' and 'data.frame':    60 obs. of  4 variables:</span></span>
-<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x60b678ce3190&gt; </span></span>
+<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x5b153c3801a0&gt; </span></span>
 <span><span class="co">#&gt;  $ formatted  : tibble [14 × 1] (S3: tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;  $ header_info: tibble [7 × 2] (S3: tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;  $ file_path  : NULL</span></span>
-<span><span class="co">#&gt;  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-01 10:35:29 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...</span></span></code></pre></div>
+<span><span class="co">#&gt;  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-01 11:02:41 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...</span></span></code></pre></div>
 <p>The <code><a href="../reference/allele2typ.html">allele2typ()</a></code> function returns a comprehensive list
 with:</p>
 <ul>
@@ -449,14 +453,14 @@ TRUE)</li>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># View the processed data</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">typ_result</span><span class="op">$</span><span class="va">data</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    Sample_ID SNP_Name Allele1_Forward Allele2_Forward</span></span>
-<span><span class="co">#&gt;       &lt;char&gt;   &lt;char&gt;          &lt;char&gt;          &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1:   Sample1     SNP1               T               T</span></span>
-<span><span class="co">#&gt; 2:   Sample2     SNP1               G               G</span></span>
-<span><span class="co">#&gt; 3:   Sample3     SNP1               G               G</span></span>
-<span><span class="co">#&gt; 4:   Sample1    SNP10               T               T</span></span>
-<span><span class="co">#&gt; 5:   Sample2    SNP10               T               C</span></span>
-<span><span class="co">#&gt; 6:   Sample3    SNP10               C               C</span></span></code></pre></div>
+<span><span class="co">#&gt;    Sample Name SNP Name Allele1-Fwd Allele2-Fwd</span></span>
+<span><span class="co">#&gt;         &lt;char&gt;   &lt;char&gt;      &lt;char&gt;      &lt;char&gt;</span></span>
+<span><span class="co">#&gt; 1:     Sample1     SNP1           T           T</span></span>
+<span><span class="co">#&gt; 2:     Sample1    SNP10           T           T</span></span>
+<span><span class="co">#&gt; 3:     Sample1    SNP11           D           D</span></span>
+<span><span class="co">#&gt; 4:     Sample1    SNP12           D           I</span></span>
+<span><span class="co">#&gt; 5:     Sample1    SNP13           D           I</span></span>
+<span><span class="co">#&gt; 6:     Sample1    SNP14           D           I</span></span></code></pre></div>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># View the header information</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">typ_result</span><span class="op">$</span><span class="va">header_info</span><span class="op">)</span></span>
@@ -466,10 +470,10 @@ TRUE)</li>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> GSGT Version    2.0000             </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Processing Date 01/15/2025 14:30 PM</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Content         Axiom_Genofil2.r1  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Num SNPs        20                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Total SNPs      20                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Num Samples     3                  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> Total Samples   3</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Num SNPs        0                  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Total SNPs      0                  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Num Samples     0                  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> Total Samples   0</span></span></code></pre></div>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># View the first few lines of the formatted output</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">typ_result</span><span class="op">$</span><span class="va">formatted</span>, <span class="fl">15</span><span class="op">)</span></span>
