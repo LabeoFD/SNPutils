@@ -175,7 +175,7 @@ str(results)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6165c79d01a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5b3a7ae9d1a0>
 ```
 
 The
@@ -233,7 +233,7 @@ str(results)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6165c79d01a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5b3a7ae9d1a0>
 ```
 
 For each genotype, the function has created an `allele_genotype` showing
@@ -283,7 +283,7 @@ str(results_v2, max.level = 2)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6165c79d01a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5b3a7ae9d1a0>
 ```
 
 **Key improvements in v2:** - Space-to-dash conversion for alleles -
@@ -369,11 +369,11 @@ typ_result <- allele2typ(
 str(typ_result, max.level = 1)
 #> List of 5
 #>  $ data       :Classes 'data.table' and 'data.frame':    60 obs. of  4 variables:
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6165c79d01a0> 
-#>  $ formatted  : tibble [14 × 1] (S3: tbl_df/tbl/data.frame)
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5b3a7ae9d1a0> 
+#>  $ formatted  : tibble [70 × 1] (S3: tbl_df/tbl/data.frame)
 #>  $ header_info: tibble [7 × 2] (S3: tbl_df/tbl/data.frame)
 #>  $ file_path  : NULL
-#>  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-01 11:07:09 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...
+#>  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-01 14:26:19 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...
 ```
 
 The
@@ -421,23 +421,24 @@ print(typ_result$header_info)
 
 # View the first few lines of the formatted output
 head(typ_result$formatted, 15)
-#> # A tibble: 14 × 1
-#>    V1          
-#>    <named list>
-#>  1 <chr [1]>   
-#>  2 <chr [1]>   
-#>  3 <chr [1]>   
-#>  4 <chr [1]>   
-#>  5 <chr [1]>   
-#>  6 <chr [1]>   
-#>  7 <chr [1]>   
-#>  8 <chr [1]>   
-#>  9 <chr [1]>   
-#> 10 <chr [1]>   
-#> 11 <chr [1]>   
-#> 12 <chr [1]>   
-#> 13 <chr [1]>   
-#> 14 <chr [1]>
+#> # A tibble: 15 × 1
+#>    V1                                          
+#>    <chr>                                       
+#>  1 [Header]                                    
+#>  2 GSGT Version,2.0000                         
+#>  3 Processing Date,01/15/2025 14:30 PM         
+#>  4 Content,Axiom_Genofil2.r1                   
+#>  5 Num SNPs,20                                 
+#>  6 Total SNPs,20                               
+#>  7 Num Samples,3                               
+#>  8 Total Samples,3                             
+#>  9 [Data]                                      
+#> 10 Sample Name,SNP Name,Allele1-Fwd,Allele2-Fwd
+#> 11 Sample1,SNP1,T,T                            
+#> 12 Sample1,SNP10,T,T                           
+#> 13 Sample1,SNP11,D,D                           
+#> 14 Sample1,SNP12,D,I                           
+#> 15 Sample1,SNP13,D,I
 ```
 
 ## Handling Special Cases
