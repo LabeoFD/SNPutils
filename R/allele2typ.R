@@ -401,7 +401,7 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
         paste(header_info$Parameter, header_info$Value, sep = ","),
         "[Data]",
         paste(names(pre_typ), collapse = ","),  # Column headers
-        map(pre_typ, 1, function(row) paste(row, collapse = ","))  # Data rows
+        purrr::pmap_chr(pre_typ, function(...) paste(..., sep = ","))  # Data rows
       )
     )
     
