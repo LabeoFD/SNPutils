@@ -23,7 +23,7 @@
 #' \describe{
 #'   \item{data}{Processed tibble with columns: Sample_ID (without .CEL), SNP_Name, 
 #'               Allele1_Forward, Allele2_Forward. Ready for further R processing.}
-#'   \item{formatted}{Single-column tibble (V1) containing the complete formatted output 
+#'   \item{formatted}{Single-column tibble (V2) containing the complete formatted output 
 #'                   with header section and data, suitable for file writing.}
 #'   \item{header_info}{Tibble containing metadata information with Parameter and Value columns
 #'                     including GSGT Version, Processing Date, Content, and sample/SNPounts.}
