@@ -21,12 +21,13 @@
 #'
 #' @return A list with the following components:
 #' \describe{
-#'   \item{data}{Processed tibble with columns: Sample_ID (without .CEL), SNP_Name, 
-#'               Allele1_Forward, Allele2_Forward. Ready for further R processing.}
-#'   \item{formatted}{Single-column tibble (V2) containing the complete formatted output 
+#'   \item{data}{Processed tibble with columns: Sample Name (without .CEL), SNP Name,
+#'               Allele1-Fwd, Allele2-Fwd, sorted by Sample Name and SNP Name.
+#'               Ready for further R processing.}
+#'   \item{formatted}{Single-column tibble (V1) containing the complete formatted output 
 #'                   with header section and data, suitable for file writing.}
 #'   \item{header_info}{Tibble containing metadata information with Parameter and Value columns
-#'                     including GSGT Version, Processing Date, Content, and sample/SNPounts.}
+#'                     including GSGT Version, Processing Date, Content, and sample/SNP counts.}
 #'   \item{file_path}{Character string with full path to the saved CSV file, or NULL if 
 #'                   save_file was FALSE or saving failed.}
 #'   \item{log_content}{Character vector containing detailed processing log messages for
@@ -37,7 +38,9 @@
 #' The function performs the following key operations:
 #' - Validates input data structure and required columns
 #' - Removes .CEL extensions from Sample_ID values
-#' - Splits allele_genotype into separate Allele1_Forward and Allele2_Forward columns
+#' - Splits allele_genotype into separate Allele1-Fwd and Allele2-Fwd columns
+#' - Renames columns to GSGT format (Sample Name, SNP Name, Allele1-Fwd, Allele2-Fwd)
+#'   and sorts by Sample Name and SNP Name
 #' - Extracts processing date from Axiom calls file header
 #' - Creates formatted header with metadata (GSGT version, processing date, counts)
 #' - Generates properly formatted CSV output with header section and data section
@@ -57,7 +60,7 @@
 #' - probeset_id: SNP probe set identifiers
 #' - allele_genotype: Genotype calls in format "A/T", "G/C", etc.
 #'
-#' The calls_file_path must point to an Axiom calls filcontaining:
+#' The calls_file_path must point to an Axiom calls file containing:
 #' - Header line with "#%affymetrix-algorithm-param-apt-time-str" for date extraction
 #'
 #' @section File Output:
@@ -89,14 +92,14 @@
 #' 
 #' # Check file path and log
 #' cat("File saved to:", result$file_path)
-#' cat("Processing log:\n", paste(resu$log_content, collapse = "\n"))
+#' cat("Processing log:\n", paste(result$log_content, collapse = "\n"))
 #' }
 #'
 #' @seealso
 #' \code{\link[readr]{write_csv}} for CSV writing functionality
 #' \code{\link[lubridate]{parse_date_time}} for date parsing
 #'
-#' @importFrom dplyr relocate rename mutate select
+#' @importFrom dplyr relocate rename mutate select arrange
 #' @importFrom stringr str_extract str_detect str_split str_remove
 #' @importFrom readr write_csv write_lines
 #' @importFrom lubridate parse_date_time
@@ -270,7 +273,7 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
       stop("Header creation failed: ", e$message)
     })
     
-    # Helper functis for saving files
+    # Helper functions for saving files
     get_sequence_number <- function(date, output_dir) {
       tryCatch({
         dir_path <- normalizePath(output_dir, mustWork = FALSE)
