@@ -14,7 +14,7 @@
 #' @param output_dir Character string specifying the output directory path where files will be saved.
 #'   Can be absolute or relative path. Required when save_file or save_log is TRUE. Default is NULL.
 #' @param save_file Logical indicating whether to save the formatted output as a CSV file.
-#'   When TRUE, creates a file named "IFCE_LFR9_TYPEQv1_DDMMYY_XX.csv" where DDMMYY is
+#'   When TRUE, creates a file named "IFCE_LFR9_TYPEQv2_DDMMYY_XX.csv" where DDMMYY is
 #'   the processing date and XX is a sequence number. Default is FALSE.
 #' @param save_log Logical indicating whether to save detailed processing logs as a text file.
 #'   Creates a corresponding log file with "_log.txt" suffix. Default is FALSE.
@@ -62,8 +62,8 @@
 #'
 #' @section File Output:
 #' When save_file = TRUE, creates files with naming convention:
-#' - CSV: "IFCE_LFR9_TYPEQv1_DDMMYY_XX.csv"
-#' - Log: "IFCE_LFR9_TYPEQv1_DDMMYY_XX_log.txt"
+#' - CSV: "IFCE_LFR9_TYPEQv2_DDMMYY_XX.csv"
+#' - Log: "IFCE_LFR9_TYPEQv2_DDMMYY_XX_log.txt"
 #' Where DDMMYY is processing date and XX is sequence number (01-03).
 #'
 #' @examples
@@ -272,7 +272,7 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
           return(1)
         }
         
-        pattern <- sprintf("IFCE_LFR9_TYPEQv1_%s_\\d{2}\\.csv", date)
+        pattern <- sprintf("IFCE_LFR9_TYPEQv2_%s_\\d{2}\\.csv", date)
         existing_files <- list.files(dir_path, pattern = pattern)
         
         if (length(existing_files) == 0) {
@@ -302,7 +302,7 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
     save_typ_file <- function(data, header_info, date, output_dir) {
       tryCatch({
         sequence_num <- get_sequence_number(date, output_dir)
-        filename <- sprintf("IFCE_LFR9_TYPEQv1_%s_%02d.csv", date, sequence_num)
+        filename <- sprintf("IFCE_LFR9_TYPEQv2_%s_%02d.csv", date, sequence_num)
         
         dir_path <- normalizePath(output_dir, mustWork = FALSE)
         if (!dir.exists(dir_path)) {
@@ -369,7 +369,7 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
     save_log_file <- function(log_content, date, output_dir) {
       tryCatch({
         sequence_num <- get_sequence_number(date, output_dir)
-        log_filename <- sprintf("IFCE_LFR9_TYPEQv1_%s_%02d_log.txt", date, sequence_num)
+        log_filename <- sprintf("IFCE_LFR9_TYPEQv2_%s_%02d_log.txt", date, sequence_num)
         
         dir_path <- normalizePath(output_dir, mustWork = FALSE)
         if (!dir.exists(dir_path)) {
