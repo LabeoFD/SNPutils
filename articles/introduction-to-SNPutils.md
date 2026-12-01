@@ -175,7 +175,7 @@ str(results)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6200cfd051a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x60b678ce3190>
 ```
 
 The
@@ -233,7 +233,7 @@ str(results)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6200cfd051a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x60b678ce3190>
 ```
 
 For each genotype, the function has created an `allele_genotype` showing
@@ -283,7 +283,7 @@ str(results_v2, max.level = 2)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6200cfd051a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x60b678ce3190>
 ```
 
 **Key improvements in v2:** - Space-to-dash conversion for alleles -
@@ -369,11 +369,11 @@ typ_result <- allele2typ(
 str(typ_result, max.level = 1)
 #> List of 5
 #>  $ data       :Classes 'data.table' and 'data.frame':    60 obs. of  4 variables:
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6200cfd051a0> 
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x60b678ce3190> 
 #>  $ formatted  : tibble [14 × 1] (S3: tbl_df/tbl/data.frame)
 #>  $ header_info: tibble [7 × 2] (S3: tbl_df/tbl/data.frame)
 #>  $ file_path  : NULL
-#>  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-01 10:33:14 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...
+#>  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-01 10:35:29 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...
 ```
 
 The
@@ -410,7 +410,7 @@ print(typ_result$header_info)
 #>   <chr>           <chr>              
 #> 1 GSGT Version    2.0000             
 #> 2 Processing Date 01/15/2025 14:30 PM
-#> 3 Content         Axiom_Genofil1.r1  
+#> 3 Content         Axiom_Genofil2.r1  
 #> 4 Num SNPs        20                 
 #> 5 Total SNPs      20                 
 #> 6 Num Samples     3                  
