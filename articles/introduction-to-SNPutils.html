@@ -239,7 +239,7 @@ genotype codes to allele pairs:</p>
 <span><span class="co">#&gt;   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...</span></span>
 <span><span class="co">#&gt;   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...</span></span>
 <span><span class="co">#&gt;   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...</span></span>
-<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x57b0fd97c1a0&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x6200cfd051a0&gt;</span></span></code></pre></div>
 <p>The <code><a href="../reference/genotype2allele.html">genotype2allele()</a></code> function returns a list with two
 components:</p>
 <ul>
@@ -295,7 +295,7 @@ violations</li>
 <span><span class="co">#&gt;   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...</span></span>
 <span><span class="co">#&gt;   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...</span></span>
 <span><span class="co">#&gt;   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...</span></span>
-<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x57b0fd97c1a0&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x6200cfd051a0&gt;</span></span></code></pre></div>
 <p>For each genotype, the function has created an
 <code>allele_genotype</code> showing the actual nucleotide alleles.</p>
 </div>
@@ -339,7 +339,7 @@ features:</p>
 <span><span class="co">#&gt;   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...</span></span>
 <span><span class="co">#&gt;   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...</span></span>
 <span><span class="co">#&gt;   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...</span></span>
-<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x57b0fd97c1a0&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x6200cfd051a0&gt;</span></span></code></pre></div>
 <p><strong>Key improvements in v2:</strong> - Space-to-dash conversion
 for alleles - Missing genotype handling (-1 → “–”) - Extended indel
 detection for multi-character alleles - Improved validation and error
@@ -423,11 +423,11 @@ format:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">typ_result</span>, max.level <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; List of 5</span></span>
 <span><span class="co">#&gt;  $ data       :Classes 'data.table' and 'data.frame':    60 obs. of  4 variables:</span></span>
-<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x57b0fd97c1a0&gt; </span></span>
+<span><span class="co">#&gt;   ..- attr(*, ".internal.selfref")=&lt;pointer: 0x6200cfd051a0&gt; </span></span>
 <span><span class="co">#&gt;  $ formatted  : tibble [14 × 1] (S3: tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;  $ header_info: tibble [7 × 2] (S3: tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;  $ file_path  : NULL</span></span>
-<span><span class="co">#&gt;  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-01 10:22:41 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...</span></span></code></pre></div>
+<span><span class="co">#&gt;  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-01 10:33:14 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...</span></span></code></pre></div>
 <p>The <code><a href="../reference/allele2typ.html">allele2typ()</a></code> function returns a comprehensive list
 with:</p>
 <ul>
