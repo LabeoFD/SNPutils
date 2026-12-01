@@ -233,8 +233,8 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
     
     # Calculate statistics
     tryCatch({
-      num_snps <- length(unique(pre_typ$SNP_Name))
-      num_samples <- length(unique(pre_typ$Sample_ID))
+      num_snps <- length(unique(pre_typ$`SNP Name`))
+      num_samples <- length(unique(pre_typ$`Sample Name`))
       
       if (num_snps == 0) {
         warning("No unique SNPs found in data")
