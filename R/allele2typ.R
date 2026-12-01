@@ -162,7 +162,14 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
           Allele1_Forward = stringr::str_extract(allele_genotype, "^[^/]+"),
           Allele2_Forward = stringr::str_extract(allele_genotype, "[^/]+$")
         ) %>% 
-        dplyr::select(-allele_genotype)
+        dplyr::select(-allele_genotype) %>%
+        dplyr::rename(
+          `Sample Name` = Sample_ID,
+          `SNP Name` = SNP_Name,
+          `Allele1-Fwd` = Allele1_Forward,
+          `Allele2-Fwd` = Allele2_Forward
+        ) %>%
+        dplyr::arrange(`Sample Name`, `SNP Name`)
       
       log_content <- c(log_content, "Data processing completed")
       
