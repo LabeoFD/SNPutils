@@ -175,7 +175,7 @@ str(results)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5b153c3801a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6165c79d01a0>
 ```
 
 The
@@ -233,7 +233,7 @@ str(results)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5b153c3801a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6165c79d01a0>
 ```
 
 For each genotype, the function has created an `allele_genotype` showing
@@ -283,7 +283,7 @@ str(results_v2, max.level = 2)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5b153c3801a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6165c79d01a0>
 ```
 
 **Key improvements in v2:** - Space-to-dash conversion for alleles -
@@ -364,20 +364,16 @@ typ_result <- allele2typ(
   conversion_results = results,
   calls_file_path = temp_calls_file
 )
-#> Warning in doTryCatch(return(expr), name, parentenv, handler): No unique SNPs
-#> found in data
-#> Warning in doTryCatch(return(expr), name, parentenv, handler): No unique
-#> samples found in data
 
 # View the structure of the TYP result
 str(typ_result, max.level = 1)
 #> List of 5
 #>  $ data       :Classes 'data.table' and 'data.frame':    60 obs. of  4 variables:
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5b153c3801a0> 
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x6165c79d01a0> 
 #>  $ formatted  : tibble [14 × 1] (S3: tbl_df/tbl/data.frame)
 #>  $ header_info: tibble [7 × 2] (S3: tbl_df/tbl/data.frame)
 #>  $ file_path  : NULL
-#>  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-01 11:02:41 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...
+#>  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-01 11:07:09 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...
 ```
 
 The
@@ -415,10 +411,10 @@ print(typ_result$header_info)
 #> 1 GSGT Version    2.0000             
 #> 2 Processing Date 01/15/2025 14:30 PM
 #> 3 Content         Axiom_Genofil2.r1  
-#> 4 Num SNPs        0                  
-#> 5 Total SNPs      0                  
-#> 6 Num Samples     0                  
-#> 7 Total Samples   0
+#> 4 Num SNPs        20                 
+#> 5 Total SNPs      20                 
+#> 6 Num Samples     3                  
+#> 7 Total Samples   3
 ```
 
 ``` r
