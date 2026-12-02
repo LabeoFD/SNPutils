@@ -163,7 +163,8 @@ process_data <- function(lines, call_rate_threshold) {
       Comment = if_else(`Call Rate` >= call_rate_threshold, "0", "1"),
       Status = if_else(`Call Rate` >= call_rate_threshold, "PASS", "FAIL")
     ) %>%
-    arrange(desc(`Call Rate`))
+    arrange(desc(`Call Rate`)) %>%
+    mutate(`Call Rate` = round(`Call Rate`, 7))
 }
 
 display_summary <- function(data, threshold, save_log = FALSE) {
