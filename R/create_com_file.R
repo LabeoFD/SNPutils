@@ -4,10 +4,13 @@
 #' and sample call rate data with quality comments and pass/fail status.
 #'
 #' @param file_path Character string. Path to the AxiomGT report file (.txt)
-#' @param call_rate_threshold Numeric. Threshold for call rate quality (default: 0.95)
+#' @param call_rate_threshold Numeric. Per-sample call rate threshold: samples at or above it
+#'   PASS and are written to the COM file (default: 0.95)
 #' @param save_file Logical. Whether to save the COM file with PASS samples only (default: TRUE)
 #' @param output_dir Character string. Output directory (default: "Documents/TYPE")
 #' @param save_log Logical. Whether to save processing log file (default: TRUE)
+#' @param qc_threshold Numeric. Batch QC threshold: the mean call rate of the passing samples
+#'   must be at or above it for the batch QC check to PASS (default: 0.985)
 #'
 #' @return A tibble containing all processed sample data
 #'
@@ -15,6 +18,7 @@
 #' \dontrun{
 #' result <- create_com_file("path/to/AxiomGT1.report.txt")
 #' result <- create_com_file("file.txt", call_rate_threshold = 0.98, save_file = FALSE)
+#' result <- create_com_file("file.txt", qc_threshold = 0.99)
 #' }
 #'
 #' @export
@@ -30,7 +34,8 @@ create_com_file <- function(file_path,
                             call_rate_threshold = 0.95, 
                             save_file = TRUE,
                             output_dir = "Documents/TYP-COM",
-                            save_log = TRUE) {
+                            save_log = TRUE,
+                            qc_threshold = 0.985) {
   
   log_content <- character(0)
   
@@ -40,11 +45,12 @@ create_com_file <- function(file_path,
       paste("Generated:", Sys.time()),
       paste("File:", basename(file_path)),
       paste("Threshold:", call_rate_threshold),
+      paste("QC threshold:", qc_threshold),
       ""
     )
   }
   
-  validate_inputs(file_path, call_rate_threshold, output_dir)
+  validate_inputs(file_path, call_rate_threshold, qc_threshold, output_dir)
   
   cat("Processing file:", green(basename(file_path)), "\n")
   if (save_log) {
@@ -70,7 +76,7 @@ create_com_file <- function(file_path,
     }
   }
 
-  summary_info <- display_summary(processed_data, call_rate_threshold, save_log)
+  summary_info <- display_summary(processed_data, call_rate_threshold, qc_threshold, save_log)
   if (save_log) {
     log_content <- c(log_content, summary_info$log_content)
   }
@@ -89,13 +95,17 @@ create_com_file <- function(file_path,
   return(processed_data)
 }
 
-validate_inputs <- function(file_path, call_rate_threshold, output_dir) {
+validate_inputs <- function(file_path, call_rate_threshold, qc_threshold, output_dir) {
   if (!file.exists(file_path)) {
     stop("File does not exist: ", file_path)
   }
   
   if (!is.numeric(call_rate_threshold) || call_rate_threshold < 0 || call_rate_threshold > 1) {
     stop("Call rate threshold must be between 0 and 1")
+  }
+  
+  if (!is.numeric(qc_threshold) || qc_threshold < 0 || qc_threshold > 1) {
+    stop("QC threshold must be between 0 and 1")
   }
   
   if (!is.character(output_dir)) {
@@ -177,7 +187,7 @@ process_data <- function(lines, call_rate_threshold) {
     mutate(`Call Rate` = round(`Call Rate`, 7))
 }
 
-display_summary <- function(data, threshold, save_log = FALSE) {
+display_summary <- function(data, threshold, qc_threshold, save_log = FALSE) {
   total <- nrow(data)
   passing <- sum(data$Status == "PASS")
   failing <- total - passing
@@ -191,7 +201,7 @@ display_summary <- function(data, threshold, save_log = FALSE) {
     0
   }
   
-  qc_threshold <- 0.985
+  qc_label <- paste0("QC Check (>=", round(qc_threshold * 100, 1), "%):")
   qc_pass <- passing_avg >= qc_threshold
   
   log_content <- character(0)
@@ -228,21 +238,21 @@ display_summary <- function(data, threshold, save_log = FALSE) {
     cat("Passing mean:", green(round(passing_avg, 3)), "\n")
     
     if (qc_pass) {
-      cat("QC Check (>=98.5%):", green("PASS"), "(", passing_avg_percent, "%)\n")
+      cat(qc_label, green("PASS"), "(", passing_avg_percent, "%)\n")
       if (save_log) {
         log_content <- c(
           log_content, 
           paste("Passing mean:", round(passing_avg, 3)),
-          paste("QC Check (>=98.5%): PASS (", passing_avg_percent, "%)")
+          paste(qc_label, "PASS (", passing_avg_percent, "%)")
         )
       }
     } else {
-      cat("QC Check (>=98.5%):", red("FAIL"), "(", passing_avg_percent, "%)\n")
+      cat(qc_label, red("FAIL"), "(", passing_avg_percent, "%)\n")
       if (save_log) {
         log_content <- c(
           log_content, 
           paste("Passing mean:", round(passing_avg, 3)),
-          paste("QC Check (>=98.5%): FAIL (", passing_avg_percent, "%)")
+          paste(qc_label, "FAIL (", passing_avg_percent, "%)")
         )
       }
     }
