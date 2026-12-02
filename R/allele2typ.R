@@ -215,7 +215,7 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
         }
         
         # Format for header output (MM/dd/yyyy HH:mm AM/PM)
-        formatted_date <- format(parsed_date, "%m/%d/%Y %H:%M %p")
+        formatted_date <- format(parsed_date, "%m/%d/%Y %I:%M %p")
         log_content <<- c(log_content, paste("Date extracted:", formatted_date))
         
         return(list(formatted = formatted_date, parsed = parsed_date))
@@ -309,9 +309,8 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
       })
     }
     
-    save_typ_file <- function(data, header_info, date, output_dir) {
+    save_typ_file <- function(data, header_info, date, output_dir, sequence_num) {
       tryCatch({
-        sequence_num <- get_sequence_number(date, output_dir)
         filename <- sprintf("IFCE_LFR9_TYPEQ60v2_%s_%02d.csv", date, sequence_num)
         
         dir_path <- normalizePath(output_dir, mustWork = FALSE)
@@ -376,7 +375,7 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
       })
     }
     
-    save_log_file <- function(log_content, date, output_dir) {
+    save_log_file <- function(log_content, date, output_dir, sequence_num) {
       tryCatch({
         sequence_num <- get_sequence_number(date, output_dir)
         log_filename <- sprintf("IFCE_LFR9_TYPEQ60v2_%s_%02d_log.txt", date, sequence_num)
@@ -409,9 +408,15 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
     )
     
     # Save files if requested
+    # Work out the sequence number once so the CSV and log share it
+    sequence_num <- NULL
+    if ((save_file || save_log) && !is.null(output_dir)) {
+      sequence_num <- get_sequence_number(date_for_filename, output_dir)
+    }
+    
     file_path <- NULL
     if (save_file && !is.null(output_dir)) {
-      file_path <- save_typ_file(pre_typ, header_info, date_for_filename, output_dir)
+      file_path <- save_typ_file(pre_typ, header_info, date_for_filename, output_dir, sequence_num)
     }
     
     # Finalize log
@@ -419,7 +424,7 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
     
     # Save log file if requested
     if (save_log && !is.null(output_dir)) {
-      save_log_file(log_content, date_for_filename, output_dir)
+      save_log_file(log_content, date_for_filename, output_dir, sequence_num)
     }
     
     # Return list with both original data and formatted output
