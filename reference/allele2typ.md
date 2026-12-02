@@ -114,7 +114,7 @@ The output CSV file structure includes:
 
 - data section with SNP genotype data in proper CSV columns
 
-- Automatic file versioning with sequence numbers (01, 02, 03)
+- Automatic file versioning with sequence numbers (01 to 99)
 
 ## Input Requirements
 
@@ -138,7 +138,7 @@ When save_file = TRUE, creates files with naming convention:
 - CSV: "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX.csv"
 
 - Log: "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX_log.txt" Where DDMMYY is
-  processing date and XX is sequence number (01-03).
+  processing date and XX is sequence number (01-99).
 
 ## See also
 
