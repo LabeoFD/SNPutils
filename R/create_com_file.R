@@ -59,6 +59,16 @@ create_com_file <- function(file_path,
   }
   
   processed_data <- process_data(lines, call_rate_threshold)
+  
+  # Work out the sequence number once so the COM file and log share it
+  sequence_num <- NULL
+  if ((save_file || save_log) && !is.null(date_extracted$date)) {
+    sequence_num <- get_sequence_number(date_extracted$date, output_dir)
+    if (sequence_num > 99) {
+      stop("Maximum of 99 files reached for date ", date_extracted$date,
+           " in ", output_dir, ". Move or delete old files to save again.")
+    }
+  }
 
   summary_info <- display_summary(processed_data, call_rate_threshold, save_log)
   if (save_log) {
@@ -66,14 +76,14 @@ create_com_file <- function(file_path,
   }
   
   if (save_file && !is.null(date_extracted$date)) {
-    file_path_saved <- save_com_file(processed_data, date_extracted$date, output_dir)
+    file_path_saved <- save_com_file(processed_data, date_extracted$date, output_dir, sequence_num)
     if (save_log) {
       log_content <- c(log_content, paste("COM file saved:", file_path_saved))
     }
   }
   
   if (save_log && !is.null(date_extracted$date)) {
-    save_log_file(log_content, date_extracted$date, output_dir)
+    save_log_file(log_content, date_extracted$date, output_dir, sequence_num)
   }
   
   return(processed_data)
@@ -259,9 +269,7 @@ display_summary <- function(data, threshold, save_log = FALSE) {
   return(list(log_content = log_content))
 }
 
-save_com_file <- function(data, date, output_dir) {
-  sequence_num <- get_sequence_number(date, output_dir)
-  
+save_com_file <- function(data, date, output_dir, sequence_num) {
   filename <- sprintf("IFCE_LFR9_COMEQv1_%s_%02d.csv", date, sequence_num)
   
   dir_path <- here::here(output_dir)
@@ -306,17 +314,10 @@ get_sequence_number <- function(date, output_dir) {
     sort()
   
   next_seq <- max(sequences) + 1
-  if (next_seq > 3) {
-    cat(yellow("Max sequence reached, using sequence 3\n"))
-    return(3)
-  }
-  
   return(next_seq)
 }
 
-save_log_file <- function(log_content, date, output_dir) {
-  sequence_num <- get_sequence_number(date, output_dir)
-  
+save_log_file <- function(log_content, date, output_dir, sequence_num) {
   log_filename <- sprintf("IFCE_LFR9_COMEQv1_%s_%02d_log.txt", date, sequence_num)
   
   dir_path <- here::here(output_dir)
