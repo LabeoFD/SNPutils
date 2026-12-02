@@ -261,7 +261,7 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
       header_info <- tibble(
         Parameter = c("GSGT Version", "Processing Date", "Content", "Num SNPs", 
                      "Total SNPs", "Num Samples", "Total Samples"),
-        Value = c("2.0000", processing_date, "Axiom_Genofil2.r1", 
+        Value = c("2.0000", processing_date, ",Axiom_Genofil2.r1",
                  as.character(num_snps), as.character(num_snps), 
                  as.character(num_samples), as.character(num_samples))
       )
