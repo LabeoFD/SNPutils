@@ -41,7 +41,7 @@ allele2typ(
 - save_file:
 
   Logical indicating whether to save the formatted output as a CSV file.
-  When TRUE, creates a file named "IFCE_LFR9_TYPEQv2_DDMMYY_XX.csv"
+  When TRUE, creates a file named "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX.csv"
   where DDMMYY is the processing date and XX is a sequence number.
   Default is FALSE.
 
@@ -135,10 +135,10 @@ The calls_file_path must point to an Axiom calls file containing:
 
 When save_file = TRUE, creates files with naming convention:
 
-- CSV: "IFCE_LFR9_TYPEQv2_DDMMYY_XX.csv"
+- CSV: "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX.csv"
 
-- Log: "IFCE_LFR9_TYPEQv2_DDMMYY_XX_log.txt" Where DDMMYY is processing
-  date and XX is sequence number (01-03).
+- Log: "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX_log.txt" Where DDMMYY is
+  processing date and XX is sequence number (01-03).
 
 ## See also
 
