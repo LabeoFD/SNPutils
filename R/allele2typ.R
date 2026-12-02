@@ -51,7 +51,7 @@
 #' \itemize{
 #'   \item header section with metadata as Parameter,Value pairs
 #'   \item data section with SNP genotype data in proper CSV columns
-#'   \item Automatic file versioning with sequence numbers (01, 02, 03)
+#'   \item Automatic file versioning with sequence numbers (01 to 99)
 #' }
 #'
 #' @section Input Requirements:
@@ -67,7 +67,7 @@
 #' When save_file = TRUE, creates files with naming convention:
 #' - CSV: "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX.csv"
 #' - Log: "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX_log.txt"
-#' Where DDMMYY is processing date and XX is sequence number (01-03).
+#' Where DDMMYY is processing date and XX is sequence number (01-99).
 #'
 #' @examples
 #' \dontrun{
@@ -296,11 +296,6 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
           sort()
         
         next_seq <- max(sequences, na.rm = TRUE) + 1
-        if (next_seq > 3) {
-          cat("Max sequence reached, using sequence 3\n")
-          return(3)
-        }
-        
         return(next_seq)
         
       }, error = function(e) {
@@ -377,7 +372,6 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
     
     save_log_file <- function(log_content, date, output_dir, sequence_num) {
       tryCatch({
-        sequence_num <- get_sequence_number(date, output_dir)
         log_filename <- sprintf("IFCE_LFR9_TYPEQ60v2_%s_%02d_log.txt", date, sequence_num)
         
         dir_path <- normalizePath(output_dir, mustWork = FALSE)
@@ -412,6 +406,10 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
     sequence_num <- NULL
     if ((save_file || save_log) && !is.null(output_dir)) {
       sequence_num <- get_sequence_number(date_for_filename, output_dir)
+      if (sequence_num > 99) {
+        stop("Maximum of 99 files reached for date ", date_for_filename,
+             " in ", output_dir, ". Move or delete old files to save again.")
+      }
     }
     
     file_path <- NULL

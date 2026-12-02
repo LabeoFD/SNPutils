@@ -72,7 +72,7 @@ The output CSV file structure includes:
 \itemize{
 \item header section with metadata as Parameter,Value pairs
 \item data section with SNP genotype data in proper CSV columns
-\item Automatic file versioning with sequence numbers (01, 02, 03)
+\item Automatic file versioning with sequence numbers (01 to 99)
 }
 }
 \section{Input Requirements}{
@@ -96,7 +96,7 @@ When save_file = TRUE, creates files with naming convention:
 \itemize{
 \item CSV: "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX.csv"
 \item Log: "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX_log.txt"
-Where DDMMYY is processing date and XX is sequence number (01-03).
+Where DDMMYY is processing date and XX is sequence number (01-99).
 }
 }
 
