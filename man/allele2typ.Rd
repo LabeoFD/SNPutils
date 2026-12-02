@@ -25,7 +25,7 @@ Affymetrix timestamp header line.}
 Can be absolute or relative path. Required when save_file or save_log is TRUE. Default is NULL.}
 
 \item{save_file}{Logical indicating whether to save the formatted output as a CSV file.
-When TRUE, creates a file named "IFCE_LFR9_TYPEQv2_DDMMYY_XX.csv" where DDMMYY is
+When TRUE, creates a file named "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX.csv" where DDMMYY is
 the processing date and XX is a sequence number. Default is FALSE.}
 
 \item{save_log}{Logical indicating whether to save detailed processing logs as a text file.
@@ -94,8 +94,8 @@ The calls_file_path must point to an Axiom calls file containing:
 
 When save_file = TRUE, creates files with naming convention:
 \itemize{
-\item CSV: "IFCE_LFR9_TYPEQv2_DDMMYY_XX.csv"
-\item Log: "IFCE_LFR9_TYPEQv2_DDMMYY_XX_log.txt"
+\item CSV: "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX.csv"
+\item Log: "IFCE_LFR9_TYPEQ60v2_DDMMYY_XX_log.txt"
 Where DDMMYY is processing date and XX is sequence number (01-03).
 }
 }
