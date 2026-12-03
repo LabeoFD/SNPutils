@@ -92,6 +92,11 @@ create_com_file <- function(file_path,
     save_log_file(log_content, date_extracted$date, output_dir, sequence_num)
   }
   
+  if ((save_file || save_log) && is.null(date_extracted$date)) {
+    warning("No date found in ", basename(file_path),
+            ": COM file and log were not saved")
+  }
+  
   return(processed_data)
 }
 
@@ -172,16 +177,23 @@ process_data <- function(lines, call_rate_threshold) {
          "\nAvailable: ", paste(names(data_df), collapse = ", "))
   }
   
+  # Axiom reports call rates as percentages: decide the unit once for the
+  # whole file, so a failed array at 1% is not read as 100%
+  call_rate_num <- suppressWarnings(as.numeric(data_df$call_rate))
+  if (any(call_rate_num > 1, na.rm = TRUE)) {
+    call_rate_num <- call_rate_num / 100
+  }
+  
+  # A missing call rate counts as FAIL
+  passes <- !is.na(call_rate_num) & call_rate_num >= call_rate_threshold
+  
   data_df %>%
     transmute(
-      `Sample ID` = str_remove(cel_files, "\\.(cel|CEL)$") %>% 
+      `Sample ID` = str_remove(cel_files, "(?i)\\.cel$") %>% 
         str_remove("^.*[\\/\\\\]"),
-      `Call Rate` = case_when(
-        as.numeric(call_rate) > 1 ~ as.numeric(call_rate) / 100,
-        TRUE ~ as.numeric(call_rate)
-      ),
-      Comment = if_else(`Call Rate` >= call_rate_threshold, "0", "1"),
-      Status = if_else(`Call Rate` >= call_rate_threshold, "PASS", "FAIL")
+      `Call Rate` = call_rate_num,
+      Comment = if_else(passes, "0", "1"),
+      Status = if_else(passes, "PASS", "FAIL")
     ) %>%
     arrange(desc(`Call Rate`)) %>%
     mutate(`Call Rate` = round(`Call Rate`, 7))
@@ -256,6 +268,11 @@ display_summary <- function(data, threshold, qc_threshold, save_log = FALSE) {
         )
       }
     }
+  } else {
+    cat(qc_label, red("FAIL"), "(no passing samples)\n")
+    if (save_log) {
+      log_content <- c(log_content, paste(qc_label, "FAIL (no passing samples)"))
+    }
   }
   
   if (nrow(failing_data) > 0) {
@@ -310,7 +327,8 @@ get_sequence_number <- function(date, output_dir) {
     return(1)
   }
   
-  pattern <- sprintf("IFCE_LFR9_COMEQv1_%s_\\d{2}\\.csv", date)
+  # Count both COM files and log files, so log-only runs also get new numbers
+  pattern <- sprintf("^IFCE_LFR9_COMEQv1_%s_\\d{2}(\\.csv|_log\\.txt)$", date)
   existing_files <- list.files(dir_path, pattern = pattern)
   
   if (length(existing_files) == 0) {
@@ -318,10 +336,9 @@ get_sequence_number <- function(date, output_dir) {
   }
   
   sequences <- existing_files %>%
-    str_extract("_\\d{2}\\.csv$") %>%
-    str_extract("\\d{2}") %>%
-    as.numeric() %>%
-    sort()
+    str_match("_(\\d{2})(\\.csv|_log\\.txt)$") %>%
+    .[, 2] %>%
+    as.numeric()
   
   next_seq <- max(sequences) + 1
   return(next_seq)
