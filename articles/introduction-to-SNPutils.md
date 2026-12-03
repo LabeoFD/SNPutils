@@ -175,7 +175,7 @@ str(results)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5e76fc9181a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x57aa554611a0>
 ```
 
 The
@@ -233,7 +233,7 @@ str(results)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5e76fc9181a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x57aa554611a0>
 ```
 
 For each genotype, the function has created an `allele_genotype` showing
@@ -283,7 +283,7 @@ str(results_v2, max.level = 2)
 #>   ..$ probeset_id    : chr [1:60] "SNP1" "SNP1" "SNP1" "SNP10" ...
 #>   ..$ Sample_ID      : chr [1:60] "Sample1" "Sample2" "Sample3" "Sample1" ...
 #>   ..$ allele_genotype: chr [1:60] "T/T" "G/G" "G/G" "T/T" ...
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5e76fc9181a0>
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x57aa554611a0>
 ```
 
 **Key improvements in v2:** - Space-to-dash conversion for alleles -
@@ -369,11 +369,11 @@ typ_result <- allele2typ(
 str(typ_result, max.level = 1)
 #> List of 5
 #>  $ data       :Classes 'data.table' and 'data.frame':    60 obs. of  4 variables:
-#>   ..- attr(*, ".internal.selfref")=<pointer: 0x5e76fc9181a0> 
+#>   ..- attr(*, ".internal.selfref")=<pointer: 0x57aa554611a0> 
 #>  $ formatted  : tibble [70 × 1] (S3: tbl_df/tbl/data.frame)
 #>  $ header_info: tibble [7 × 2] (S3: tbl_df/tbl/data.frame)
 #>  $ file_path  : NULL
-#>  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-03 09:02:08 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...
+#>  $ log_content: chr [1:10] "=== allele2typ function started at 2026-12-03 10:45:07 ===" "Input validation completed" "Column validation completed" "Data processing completed" ...
 ```
 
 The
