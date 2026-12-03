@@ -161,7 +161,7 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
         dplyr::relocate(Sample_ID, probeset_id, allele_genotype) %>% 
         dplyr::rename(SNP_Name = probeset_id) %>% 
         dplyr::mutate(
-          Sample_ID = stringr::str_remove(Sample_ID, "\\.CEL$"),  # Remove .CEL extension
+          Sample_ID = stringr::str_remove(Sample_ID, "(?i)\\.cel$"),  # Remove .CEL/.cel extension
           Allele1_Forward = stringr::str_extract(allele_genotype, "^[^/]+"),
           Allele2_Forward = stringr::str_extract(allele_genotype, "[^/]+$")
         ) %>% 
@@ -282,7 +282,8 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
           return(1)
         }
         
-        pattern <- sprintf("IFCE_LFR9_TYPEQ60v2_%s_\\d{2}\\.csv", date)
+        # Count both CSV and log files, so log-only runs also get new numbers
+        pattern <- sprintf("^IFCE_LFR9_TYPEQ60v2_%s_\\d{2}(\\.csv|_log\\.txt)$", date)
         existing_files <- list.files(dir_path, pattern = pattern)
         
         if (length(existing_files) == 0) {
@@ -290,10 +291,9 @@ allele2typ <- function(conversion_results, calls_file_path, output_dir = NULL, s
         }
         
         sequences <- existing_files %>%
-          str_extract("_\\d{2}\\.csv$") %>%
-          str_extract("\\d{2}") %>%
-          as.numeric() %>%
-          sort()
+          stringr::str_match("_(\\d{2})(\\.csv|_log\\.txt)$") %>%
+          .[, 2] %>%
+          as.numeric()
         
         next_seq <- max(sequences, na.rm = TRUE) + 1
         return(next_seq)
