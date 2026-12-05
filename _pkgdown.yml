@@ -30,6 +30,7 @@ reference:
   - create_com_file
   - recode_genotypes
   - validate_typcom
+  - rename_with_date_seq
 
 - title: Example Data
   desc: Datasets for demonstration
