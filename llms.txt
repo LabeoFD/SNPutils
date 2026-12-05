@@ -78,6 +78,8 @@ Core functionality for genotype conversion
   : Recode Numeric Genotype Data to Character Labels
 - [`validate_typcom()`](https://labeofd.github.io/SNPutils/reference/validate_typcom.md)
   : Validate TYP and COM Data Consistency
+- [`rename_with_date_seq()`](https://labeofd.github.io/SNPutils/reference/rename_with_date_seq.md)
+  : Rename a File with the Report Date and a Sequence Number
 
 ## Example Data
 
