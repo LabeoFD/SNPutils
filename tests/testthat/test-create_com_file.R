@@ -119,11 +119,13 @@ test_that("date parsing works correctly", {
 })
 
 test_that("call rate conversion is correct", {
+  # Percentages: the whole column is divided by 100, including values below 1
   test_content <- c(
     "#%affymetrix-algorithm-param-apt-time-str=Thu May 25 14:30:22 2023",
     "cel_files\tcall_rate",
-    "sample1.cel\t97.5",    # Should be converted to 0.975
-    "sample2.cel\t0.94"     # Should stay as 0.94
+    "sample1.cel\t97.5",   # 97.5%  -> 0.975
+    "sample2.cel\t1.0",    # 1%     -> 0.01 (FAIL, not 100%)
+    "sample3.cel\t0.94"    # 0.94%  -> 0.0094
   )
   
   test_file <- tempfile(fileext = ".txt")
@@ -131,8 +133,25 @@ test_that("call rate conversion is correct", {
   
   result <- create_com_file(test_file, save_file = FALSE, save_log = FALSE)
   
-  expected_rates <- c(0.975, 0.94)  # Ordered by desc call rate
-  expect_equal(result$`Call Rate`, expected_rates, tolerance = 1e-10)
+  expect_equal(result$`Call Rate`, c(0.975, 0.01, 0.0094), tolerance = 1e-10)
+  expect_equal(result$Status, c("PASS", "FAIL", "FAIL"))
+  
+  unlink(test_file)
+  
+  # Fractions: values all at or below 1 are kept as they are
+  test_content <- c(
+    "#%affymetrix-algorithm-param-apt-time-str=Thu May 25 14:30:22 2023",
+    "cel_files\tcall_rate",
+    "sample1.cel\t0.975",
+    "sample2.cel\t0.94"
+  )
+  
+  test_file <- tempfile(fileext = ".txt")
+  writeLines(test_content, test_file)
+  
+  result <- create_com_file(test_file, save_file = FALSE, save_log = FALSE)
+  
+  expect_equal(result$`Call Rate`, c(0.975, 0.94), tolerance = 1e-10)
   
   unlink(test_file)
 })
@@ -224,7 +243,7 @@ test_that("percentage call rates are converted correctly", {
     "#%affymetrix-algorithm-param-apt-time-str=Thu May 25 14:30:22 2023",
     "cel_files\tcall_rate",
     "sample1.cel\t97.5",     # > 1, should be divided by 100
-    "sample2.cel\t0.94",     # <= 1, should stay as is
+    "sample2.cel\t0.94",     # file is in percent, so 0.94% -> 0.0094
     "sample3.cel\t150.0"     # > 1, should be divided by 100
   )
   
@@ -233,9 +252,9 @@ test_that("percentage call rates are converted correctly", {
   
   result <- create_com_file(test_file, save_file = FALSE, save_log = FALSE)
   
-  # Check conversion: 97.5 -> 0.975, 0.94 -> 0.94, 150.0 -> 1.5
-  # Ordered by desc: 1.5, 0.975, 0.94
-  expected_call_rates <- c(1.5, 0.975, 0.94)
+  # Whole file is in percent: 97.5 -> 0.975, 0.94 -> 0.0094, 150.0 -> 1.5
+  # Ordered by desc: 1.5, 0.975, 0.0094
+  expected_call_rates <- c(1.5, 0.975, 0.0094)
   expect_equal(result$`Call Rate`, expected_call_rates, tolerance = 1e-10)
   
   unlink(test_file)
