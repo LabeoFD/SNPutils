@@ -21,9 +21,10 @@ Imports:
     lubridate,
     purrr,
     readr,
-    stringr,
+    stringr (>= 1.5.0),
     tibble,
     tidyr,
+    tools,
     utils
 Suggests: 
     knitr,
