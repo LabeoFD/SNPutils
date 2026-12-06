@@ -31,6 +31,8 @@ reference:
   - recode_genotypes
   - validate_typcom
   - rename_with_date_seq
+  - process_axiom_run
+  - read_axiom_calls
 
 - title: Example Data
   desc: Datasets for demonstration
