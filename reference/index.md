@@ -18,6 +18,10 @@ Core functionality for genotype conversion
   : Validate TYP and COM Data Consistency
 - [`rename_with_date_seq()`](https://labeofd.github.io/SNPutils/reference/rename_with_date_seq.md)
   : Rename a File with the Report Date and a Sequence Number
+- [`process_axiom_run()`](https://labeofd.github.io/SNPutils/reference/process_axiom_run.md)
+  : Process an Axiom Genotyping Run
+- [`read_axiom_calls()`](https://labeofd.github.io/SNPutils/reference/read_axiom_calls.md)
+  : Read an Axiom Calls File
 
 ## Example Data
 
